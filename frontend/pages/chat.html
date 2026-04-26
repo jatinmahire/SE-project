@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - AI Requirements System</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/chat.css">
+</head>
+<body>
+    <header>
+        <h1>AI Requirements System</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="chat.html" class="active">Chat</a>
+            <a href="dashboard.html">Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="chat-container">
+        <div class="chat-header">
+            <h2>💬 Talk to AI Requirements Assistant</h2>
+            <p>Describe your feature, bug, or enhancement in natural language</p>
+        </div>
+
+        <div class="chat-window" id="chatWindow">
+            <div class="message ai-message">
+                <div class="message-content">
+                    Hello! I'm your AI Requirements Assistant. Tell me about a feature, bug, or improvement you want, and I'll convert it into a structured requirement.
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <textarea
+                id="userInput"
+                placeholder="Example: The system should never allow a negative balance..."
+                rows="2"></textarea>
+            <button id="sendBtn">Send</button>
+        </div>
+
+        <div class="chat-status" id="chatStatus"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AI Requirements System</p>
+    </footer>
+    <script src="../js/chat.js"></script>
+    <div class="toast-container" id="toastContainer"></div>
+</body>
+</html>

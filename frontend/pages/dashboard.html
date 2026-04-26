@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Requirements System</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>AI Requirements System</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="chat.html">Chat</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+        <section class="dashboard-header">
+            <h2>📊 Developer Dashboard</h2>
+            <p>View and manage AI-generated software requirements</p>
+            <button id="refreshBtn" class="refresh-btn">🔄 Refresh</button>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card stat-total">
+                <div class="stat-label">Total Requirements</div>
+                <div class="stat-value" id="statTotal">0</div>
+            </div>
+            <div class="stat-card stat-p0">
+                <div class="stat-label">Critical (P0)</div>
+                <div class="stat-value" id="statP0">0</div>
+            </div>
+            <div class="stat-card stat-p1">
+                <div class="stat-label">High (P1)</div>
+                <div class="stat-value" id="statP1">0</div>
+            </div>
+            <div class="stat-card stat-p2">
+                <div class="stat-label">Low (P2)</div>
+                <div class="stat-value" id="statP2">0</div>
+            </div>
+        </section>
+
+        <section class="charts-grid">
+            <div class="chart-card">
+                <h3>📊 Priority Distribution</h3>
+                <div class="chart-wrapper">
+                    <canvas id="priorityChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>📈 Requirements by Type</h3>
+                <div class="chart-wrapper">
+                    <canvas id="typeChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="requirements-section">
+            <div class="section-header">
+                <h3>📋 All Requirements</h3>
+                <div class="filter-bar">
+                    <input type="text" id="searchInput" class="filter-input" placeholder="🔍 Search title, description, module...">
+                    <select id="priorityFilter" class="filter-select">
+                        <option value="">All Priorities</option>
+                        <option value="P0">P0 - Critical</option>
+                        <option value="P1">P1 - High</option>
+                        <option value="P2">P2 - Low</option>
+                    </select>
+                    <select id="typeFilter" class="filter-select">
+                        <option value="">All Types</option>
+                        <option value="Feature">Feature</option>
+                        <option value="Bug">Bug</option>
+                        <option value="Enhancement">Enhancement</option>
+                    </select>
+                    <select id="statusFilter" class="filter-select">
+                        <option value="">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="In Review">In Review</option>
+                    </select>
+                    <button id="clearFiltersBtn" class="clear-btn">Clear</button>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table class="requirements-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Type</th>
+                            <th>Priority</th>
+                            <th>Module</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+                    <tbody id="requirementsBody">
+                        <tr>
+                            <td colspan="7" class="empty-row">Loading requirements...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="details-section" id="detailsSection" style="display:none;">
+            <h3>📄 Requirement Details</h3>
+            <div class="details-content" id="detailsContent"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AI Requirements System</p>
+    </footer>
+    <script src="../js/dashboard.js"></script>
+    <div class="toast-container" id="toastContainer"></div>
+</body>
+</html>
